@@ -5,7 +5,7 @@ Original single-file tool (no third-party code/assets). Upload a product photo i
 Live: https://jandj-glitch.github.io/thumbnail-shop/
 
 ## Dịch vụ
-- Video sản phẩm trial 8 giây: **$5**
+- Video sản phẩm trial dài hơn 8 giây: **$4**
 - Thiết kế banner/thumbnail: **$5** · 5 thiết kế: **$10**
 - Liên hệ: https://x.com/Johnsonjaebamy
 - Tool miễn phí khác: https://jandj-glitch.github.io/chibi-shop-studio/
