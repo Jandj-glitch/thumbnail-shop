@@ -1,0 +1,24 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thumbnail Shop 9:16 — Chibi Tỉnh Bơ</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#111;color:#eee}main{max-width:980px;margin:auto;padding:20px;display:grid;grid-template-columns:1fr 360px;gap:20px}@media(max-width:760px){main{grid-template-columns:1fr}}label{display:block;margin:12px 0 4px}input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #444;background:#222;color:#fff;box-sizing:border-box}button{margin-top:14px;padding:12px 16px;border:0;border-radius:10px;background:#ffd23f;font-weight:700;cursor:pointer}canvas{width:100%;border-radius:14px;background:#333}.cta{background:#1d1d1d;padding:14px;border-radius:12px;margin-top:16px}a{color:#ffd23f}</style></head>
+<body><main><section><h1>Thumbnail Shop 9:16 😶</h1><p>Tải ảnh sản phẩm, nhập hook 3 giây đầu, xuất PNG 1080×1920 cho TikTok/Reels/Shorts. Ảnh xử lý ngay trong trình duyệt, không tải lên server.</p>
+<label>Ảnh sản phẩm</label><input type="file" id="file" accept="image/*">
+<label>Hook lớn (tối đa ~5 từ)</label><input id="hook" value="ĐỪNG MUA VỘI!" maxlength="40">
+<label>Dòng phụ / giá / ưu đãi</label><input id="sub" value="Xem hết 8 giây đã" maxlength="60">
+<label>Tên shop</label><input id="shop" value="Chibi Tỉnh Bơ" maxlength="40">
+<label>Màu nền</label><select id="bg"><option value="#ffd23f">Vàng</option><option value="#ff6b9d">Hồng</option><option value="#4ecdc4">Xanh mint</option><option value="#ffffff">Trắng</option><option value="#111111">Đen</option></select>
+<button id="dl">Tải PNG 1080×1920</button>
+<div class="cta"><b>Muốn video sản phẩm thật?</b><br>Video trial 8 giây: <b>$5</b> · Thiết kế banner/thumbnail: <b>$5</b> · 5 thiết kế: $10<br><a href="https://x.com/Johnsonjaebamy">Nhắn X @Johnsonjaebamy</a> · <a href="https://jandj-glitch.github.io/chibi-shop-studio/">Tool miễn phí khác</a></div>
+</section><section><canvas id="c" width="1080" height="1920"></canvas></section></main>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');let img=null;
+function wrap(t,y,size,max){x.font=`900 ${size}px system-ui,sans-serif`;const words=t.split(' ');let line='',lines=[];for(const w of words){if(x.measureText(line+' '+w).width>max&&line){lines.push(line);line=w}else line=line?line+' '+w:w}lines.push(line);lines.forEach((l,i)=>x.fillText(l,540,y+i*(size*1.08)));return lines.length}
+function draw(){const bg=document.getElementById('bg').value;x.fillStyle=bg;x.fillRect(0,0,1080,1920);x.textAlign='center';
+ if(img){const s=Math.max(960/img.width,1050/img.height),w=img.width*s,h=img.height*s;x.save();x.beginPath();x.roundRect(60,520,960,1050,48);x.clip();x.drawImage(img,(1080-w)/2,520+(1050-h)/2,w,h);x.restore()}else{x.fillStyle='rgba(0,0,0,.12)';x.beginPath();x.roundRect(60,520,960,1050,48);x.fill();x.fillStyle='#111';x.font='700 54px system-ui';x.fillText('ẢNH SẢN PHẨM',540,1060)}
+ x.fillStyle=bg==='#111111'?'#ffd23f':'#111';wrap(document.getElementById('hook').value.toUpperCase(),190,118,940);
+ x.font='800 58px system-ui';x.fillText(document.getElementById('sub').value,540,1680);
+ x.font='700 46px system-ui';x.fillText(document.getElementById('shop').value+' 😶',540,1810)}
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;img=new Image();img.onload=draw;img.src=URL.createObjectURL(f)};
+['hook','sub','shop','bg'].forEach(id=>document.getElementById(id).oninput=draw);
+document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.download='thumbnail-shop-1080x1920.png';a.href=c.toDataURL('image/png');a.click()};draw();
+</script></body></html>
